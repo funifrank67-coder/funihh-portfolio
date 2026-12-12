@@ -214,38 +214,11 @@ This journey is helping me grow into a future software and web developer.
 </p>
   <!-- End About Section -->
   </div>
-  
   <!-- Portfolio Section -->
-  <div class="w3-padding-64 w3-content" id="photos">
-    <h2 class="w3-text-light-grey">My Photos, Work & Projects</h2>
-    <hr style="width:200px" class="w3-opacity">
-
-    <!-- Grid for photos -->
-    <div class="w3-row-padding" style="margin:0 -16px">
-      <div class="w3-half">
-      <div class="w3-half">
-  <img src="images/pic3.jpeg" alt="Photo of Funanani" style="width:100%" loading="lazy">
-  <img src="images/pic1.jpeg" alt="Photo of Funanani" style="width:100%" loading="lazy">
-  <img src="images/project3.jpeg" alt="Screenshot of project 3" style="width:100%" loading="lazy">
-</div>
-
-<div class="w3-half">
-  <img src="images/project4.jpeg" alt="Screenshot of project 4" style="width:100%" loading="lazy">
-  <img src="images/project5.jpeg" alt="Screenshot of project 5" style="width:100%" loading="lazy">
-  <img src="images/project2.jpeg" alt="Screenshot of project 2" style="width:100%" loading="lazy">
-  <img src="images/project1.jpeg" alt="Screenshot of project 1" style="width:100%" loading="lazy">
-</div>
-      </div>
-
-      <div class="w3-half">
-        <img src="images/project4.jpeg" style="width:100%">
-        <img src="images/project5.jpeg" style="width:100%">
-        <img src="images/project2.jpeg" style="width:100%">
-        <img src="images/project1.jpeg" style="width:100%">
-      </div>
-    <!-- End photo grid -->
-    </div>
-  <!-- End Portfolio Section -->
+<div class="w3-padding-64 w3-content" id="photos">
+  <div id="photos-content">
+    <p class="w3-text-grey">Loading my work and projects...</p>
+  </div>
   </div>
 
   <!-- Contact Section -->
@@ -420,6 +393,29 @@ Ha-Lambani | Limpopo | South Africa
     type();
   }
 </script>
+
+    /* for photos index*/
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const container = document.getElementById("photos-content");
+
+  try {
+    const response = await fetch("photos.html");
+
+    if (!response.ok) {
+      throw new Error("Failed to load photos.html");
+    }
+
+    container.innerHTML = await response.text();
+
+  } catch (error) {
+    console.error("Gallery loading error:", error);
+    container.innerHTML =
+      '<p class="w3-text-grey">Unable to load my projects.</p>';
+  }
+});
+</script>
+
 
 </body>
 </html>
