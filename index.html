@@ -394,7 +394,8 @@ Ha-Lambani | Limpopo | South Africa
   }
 </script>
 
-    /* for photos index*/
+   
+
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("photos-content");
@@ -403,19 +404,60 @@ document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("photos.html");
 
     if (!response.ok) {
-      throw new Error("Failed to load photos.html");
+      throw new Error("Could not load photos.html");
     }
 
     container.innerHTML = await response.text();
 
+    // Gallery filters
+    const filterButtons = container.querySelectorAll(".filter-btn");
+    const galleryCards = container.querySelectorAll(".gallery-card");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        galleryCards.forEach(card => {
+          card.hidden =
+            filter !== "all" && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    // Image lightbox
+    const lightbox = container.querySelector("#galleryLightbox");
+    const lightboxImage = container.querySelector("#lightboxImage");
+    const closeButton = container.querySelector(".lightbox-close");
+
+    container.querySelectorAll(".gallery-image img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.showModal();
+      });
+    });
+
+    closeButton.addEventListener("click", () => {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+
   } catch (error) {
     console.error("Gallery loading error:", error);
+
     container.innerHTML =
-      '<p class="w3-text-grey">Unable to load my projects.</p>';
+      '<p class="w3-text-grey">Unable to load my projects right now.</p>';
   }
 });
 </script>
-
 
 </body>
 </html>
