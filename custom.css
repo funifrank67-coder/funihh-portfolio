@@ -438,3 +438,14 @@ html {
   background: rgba(20, 184, 166, 0.08);
   border-color: rgba(20, 184, 166, 0.3);
 }
+
+/* ---------- Gallery styling .. the same style as index---------- */
+#photos-content {
+  width: 100%;
+}
+
+#photos-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
